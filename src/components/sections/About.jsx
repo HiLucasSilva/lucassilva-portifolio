@@ -44,6 +44,8 @@ export const About = () => (
             <p className="font-semibold">Sistemas de Informação</p>
             <p className="text-gray-400 text-sm">Rede Doctum · 2021–2025</p>
             <p className="text-gray-400 text-sm mt-3">Cursos: HTML, CSS, JavaScript, React, Python, Power BI e Figma.</p>
+            <p className="font-semibold mt-3">Pós-graduação em IA e Automação</p>
+            <p className="text-gray-400 text-sm">Rocketseat · Em andamento</p>
           </div>
           <div className="rounded-xl border border-line p-6">
             <h3 className="text-sm text-gray-500 mb-3">Experiência</h3>

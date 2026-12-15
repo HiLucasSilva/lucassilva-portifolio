@@ -12,7 +12,7 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
       <div className="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
         <a href="#home" className="flex items-center gap-3 font-mono font-bold">
           <span className="size-8 rounded-full overflow-hidden bg-panel">
-            <img src={`${import.meta.env.BASE_URL}LMS.png`} alt="" className="size-full scale-[1.22]" />
+            <img src={`${import.meta.env.BASE_URL}logo-LMS.svg`} alt="" className="size-full scale-[1.22]" />
           </span>
           <span>Lucas M<span className="text-accent-soft"> Silva</span></span>
         </a>
