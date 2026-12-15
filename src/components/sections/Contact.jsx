@@ -1,129 +1,63 @@
-import React, { useState } from "react";
-import { RevealOnScroll } from "../RevealOnScroll";
+import { useState } from "react";
 import emailjs from "emailjs-com";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { RevealOnScroll } from "../RevealOnScroll";
+import { SectionTitle } from "../SectionTitle";
+import { EMAIL, WHATSAPP } from "../../data";
+
+const field = "w-full rounded-lg bg-ink border border-line px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-accent transition-colors";
 
 export const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("idle");
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
+    setStatus("sending");
     emailjs
-      .sendForm(
-        import.meta.env.VITE_SERVICE_ID,
-        import.meta.env.VITE_TEMPLATE_ID,
-        e.target,
-        import.meta.env.VITE_PUBLIC_KEY
-      )
-      .then(() => {
-        alert("Mensagem enviada!");
-        setFormData({ name: "", email: "", message: "" });
-      })
-      .catch(() => alert("Ops! Algo deu errado. Tente novamente."));
+      .sendForm(import.meta.env.VITE_SERVICE_ID, import.meta.env.VITE_TEMPLATE_ID, e.target, import.meta.env.VITE_PUBLIC_KEY)
+      .then(() => { setStatus("ok"); setForm({ name: "", email: "", message: "" }); })
+      .catch(() => setStatus("error"));
   };
 
   return (
-    <section
-      id="contact"
-      className="min-h-screen flex items-center justify-center py-20"
-    >
-      <RevealOnScroll>
-        <div className="mx-auto px-4 w-full min-w-[300px] md:w-3/4 lg:w-2/3 p-6">
-          <h2 className="text-3xl font-bold mb-12 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-            Entre em contato
-          </h2>
+    <section id="contact" className="py-24">
+      <div className="max-w-5xl mx-auto px-5">
+        <RevealOnScroll>
+          <SectionTitle n="03" label="contato" title="Vamos conversar?" />
+        </RevealOnScroll>
 
-          {/* Layout principal: bloco + formulário lado a lado */}
-          <div className="flex flex-col md:flex-row items-start justify-between gap-12">
-            
-            {/* Bloco de informações */}
-            <div className="flex flex-col space-y-6 flex-1   border-white/10 rounded-xl p-8 shadow-lg">
-              <div className="flex items-center">
-                  <Mail className="h-6 w-6 text-blue-500 mr-4" />
-                <div>
-                  <p className="font-semibold text-gray-100">Email</p>
-                  <p className="text-gray-400">lucassilvadevx@gmail.com</p>
-                </div>
-              </div>
+        <div className="grid md:grid-cols-2 gap-10">
+          <RevealOnScroll>
+            <p className="text-gray-400 mb-6 max-w-sm">
+              Tem um projeto, uma vaga ou só quer trocar ideia sobre tecnologia? A forma mais rápida é pelo WhatsApp.
+            </p>
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn btn-primary mb-8">
+              <MessageCircle size={18} /> Chamar no WhatsApp
+            </a>
+            <ul className="space-y-4 text-sm">
+              <li className="flex items-center gap-3 text-gray-300"><Mail size={18} className="text-accent-soft" /> {EMAIL}</li>
+              <li className="flex items-center gap-3 text-gray-300"><MapPin size={18} className="text-accent-soft" /> Cataguases, MG</li>
+            </ul>
+          </RevealOnScroll>
 
-            <div className="flex items-center">
-                <Phone className="h-6 w-6 text-blue-500 mr-4" />
-              <div>
-                <p className="font-semibold text-gray-100">Telefone</p>
-                <p className="text-gray-400">(32) 00000-0000</p>
-              </div>
-            </div>
-
-            <div className="flex items-center">
-                <MapPin className="h-6 w-6 text-blue-500 mr-4" />
-              <div>
-                <p className="font-semibold text-gray-100">Localização</p>
-                <p className="text-gray-400">Cataguases, MG</p>
-              </div>
-            </div>
-          </div>
-
-            {/* Formulário */}
-            <div className="flex-1 bg-white/5 border border-white/10 rounded-xl p-8 shadow-lg w-300">
-              <form className="space-y-6" onSubmit={handleSubmit}>
-                <div className="relative">
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white transition focus:outline-none focus:border-blue-500 focus:bg-blue-500/5"
-                    placeholder="Nome..."
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="relative">
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white transition focus:outline-none focus:border-blue-500 focus:bg-blue-500/5"
-                    placeholder="exemplo@gmail.com"
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="relative">
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={5}
-                    value={formData.message}
-                    className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white transition focus:outline-none focus:border-blue-500 focus:bg-blue-500/5"
-                    placeholder="Sua mensagem..."
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-blue-500 text-white py-3 px-6 rounded font-medium transition relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59,130,246,0.4)]"
-                >
-                  Enviar mensagem
-                </button>
-              </form>
-            </div>
-          </div>
+          <RevealOnScroll delay={80}>
+            <form onSubmit={handleSubmit} className="rounded-xl border border-line bg-panel p-6 space-y-4">
+              <input className={field} type="text" name="name" required placeholder="Seu nome" aria-label="Nome" value={form.name} onChange={set("name")} />
+              <input className={field} type="email" name="email" required placeholder="seu@email.com" aria-label="E-mail" value={form.email} onChange={set("email")} />
+              <textarea className={field} name="message" required rows={5} placeholder="Sua mensagem" aria-label="Mensagem" value={form.message} onChange={set("message")} />
+              <button type="submit" disabled={status === "sending"} className="btn btn-ghost w-full disabled:opacity-60">
+                {status === "sending" ? "Enviando…" : "Enviar mensagem"}
+              </button>
+              <p role="status" className="text-sm min-h-5">
+                {status === "ok" && <span className="text-mint">Mensagem enviada! Responderei em breve.</span>}
+                {status === "error" && <span className="text-red-400">Não consegui enviar. Tente o WhatsApp ou o e-mail.</span>}
+              </p>
+            </form>
+          </RevealOnScroll>
         </div>
-      </RevealOnScroll>
+      </div>
     </section>
   );
 };

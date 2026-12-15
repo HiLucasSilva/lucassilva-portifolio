@@ -1,115 +1,57 @@
 import { RevealOnScroll } from "../RevealOnScroll";
+import { SectionTitle } from "../SectionTitle";
+import { skills } from "../../data";
 
-export const About = () => {
-  const frontendSkills = ["Html", "Css", "JavaScript", "ReactJs", "TypeScript", "TailwindCSS"];
+const pillars = [
+  ["Proativo", "Começo pelo problema, não pela ferramenta. Estudo front-end, back-end, dados e IA por conta própria e coloco em prática em projetos reais."],
+  ["Analítico", "Formação em Sistemas de Informação e gosto de decidir com dados: Power BI, modelagem e interfaces que deixam a informação clara."],
+  ["Inovador", "Estou construindo o PDFMindIA, um assistente de documentos com IA, com API própria em Python/FastAPI."],
+];
 
-  const backendSkills = ["Node.js", "Python"];
-
-  const toolsSkills = [ "VSCode", "Figma", "Canva", "PowerBi", "Git", "GitHub", "Docker"];
-
-  return (
-    <section
-      id="about"
-      className="min-h-screen flex items-center justify-center py-20"
-    >
+export const About = () => (
+  <section id="about" className="py-24">
+    <div className="max-w-5xl mx-auto px-5">
       <RevealOnScroll>
-        <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-            {" "}
-            Sobre mim
-          </h2>
+        <SectionTitle n="01" label="sobre" title="Quem está por trás do código" />
+      </RevealOnScroll>
 
-          <div className="rounded-xl p-8 border-white/10 border hover:-translate-y-1 transition-all">
-            <p className="text-gray-300 mb-6">
-              Desenvolvedor entusiasta com experiência na criação de aplicações web escaláveis e foco em soluções criativas que unem performance, usabilidade e inovação.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4"> 💻 Frontend</h3>
-                <div className="flex flex-wrap gap-2">
-                  {frontendSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 
-                                    hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition
-                    "
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4"> 🌐 Backend</h3>
-                <div className="flex flex-wrap gap-2">
-                  {backendSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 
-                                    hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] transition
-                    "
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4"> 🛠️ Ferramentas</h3>
-                <div className="flex flex-wrap gap-2">
-                  {toolsSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 
-                                    hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] transition
-                    "
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+      <div className="grid md:grid-cols-3 gap-4">
+        {pillars.map(([title, text], i) => (
+          <RevealOnScroll key={title} delay={i * 70}>
+            <div className="h-full rounded-xl border border-line bg-panel p-6">
+              <h3 className="font-mono text-accent-soft mb-3">{title}</h3>
+              <p className="text-gray-400 text-sm leading-relaxed">{text}</p>
             </div>
+          </RevealOnScroll>
+        ))}
+      </div>
+
+      <RevealOnScroll className="mt-12">
+        <div className="grid md:grid-cols-3 gap-8">
+          {Object.entries(skills).map(([group, items]) => (
+            <div key={group}>
+              <h3 className="text-sm text-gray-500 mb-3">{group}</h3>
+              <p className="font-mono text-sm text-gray-200 flex flex-wrap gap-x-4 gap-y-2">{items.map((t) => <span key={t} className="whitespace-nowrap">{t}</span>)}</p>
+            </div>
+          ))}
+        </div>
+      </RevealOnScroll>
+
+      <RevealOnScroll className="mt-12">
+        <div className="grid md:grid-cols-2 gap-4">
+          <div className="rounded-xl border border-line p-6">
+            <h3 className="text-sm text-gray-500 mb-3">Formação</h3>
+            <p className="font-semibold">Sistemas de Informação</p>
+            <p className="text-gray-400 text-sm">Rede Doctum · 2021–2025</p>
+            <p className="text-gray-400 text-sm mt-3">Cursos: HTML, CSS, JavaScript, React, Python, Power BI e Figma.</p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-            <div className="p-6 rounded-xl border-white/10 border hover:-translate-y-1 transition-all">
-              <h3 className="text-xl font-bold mb-4"> 📖 Formação </h3>
-              <ul className="list-disc list-inside text-gray-300 space-y-2">
-                <li>
-                  <strong> Sistemas de Informação </strong> - Rede Doctum  
-                  (2021-2025)
-                </li>
-                
-                <li>
-                  Cursos Extras: Html, Css, ReactJs, JavaScript, Python, PowerBi, Figma.
-                </li>
-              </ul>
-            </div>
-            <div className="p-6 rounded-xl border-white/10 border hover:-translate-y-1 transition-all">
-              <h3 className="text-xl font-bold mb-4"> 💼 Experiências Profissionais </h3>
-              <div className="space-y-4 text-gray-300">
-
-                <div>
-                  <h4 className="font-semibold">
-                    {" "}
-                    Auxiliar Administrativo em Colégio Privado (2021 - Atual)
-                    {" "}
-                  </h4>
-                  <p>
-                    
-                  </p>
-                </div>
-
-
-              </div>
-            </div>
+          <div className="rounded-xl border border-line p-6">
+            <h3 className="text-sm text-gray-500 mb-3">Experiência</h3>
+            <p className="font-semibold">Auxiliar Administrativo</p>
+            <p className="text-gray-400 text-sm">Colégio privado · 2021 – atual</p>
           </div>
         </div>
       </RevealOnScroll>
-    </section>
-  );
-};
+    </div>
+  </section>
+);

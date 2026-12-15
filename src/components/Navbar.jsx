@@ -1,58 +1,42 @@
 import { useEffect } from "react";
+import { MessageCircle } from "lucide-react";
+import { navLinks, WHATSAPP } from "../data";
 
 export const Navbar = ({ menuOpen, setMenuOpen }) => {
-
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
-  
+
   return (
-    <nav className="fixed top-0 w-full z-40 bg-[rgba(10, 10, 10, 0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-          <a href="#home" className="font-mono text-xl font-bold text-white">
-            {" "}
-            Lucas M<span className="text-blue-400"> Silva</span>{" "}
+    <nav className="fixed top-0 inset-x-0 z-40 bg-ink/80 backdrop-blur-lg border-b border-line">
+      <div className="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+        <a href="#home" className="flex items-center gap-3 font-mono font-bold">
+          <span className="size-8 rounded-full overflow-hidden bg-panel">
+            <img src={`${import.meta.env.BASE_URL}LMS.png`} alt="" className="size-full scale-[1.22]" />
+          </span>
+          <span>Lucas M<span className="text-accent-soft"> Silva</span></span>
+        </a>
+
+        <div className="hidden md:flex items-center gap-8 text-sm">
+          {navLinks.map(([label, href]) => (
+            <a key={href} href={href} className="text-gray-400 hover:text-white transition-colors">
+              {label}
+            </a>
+          ))}
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn btn-primary !py-2 !px-4 text-sm">
+            <MessageCircle size={16} /> WhatsApp
           </a>
-
-          <div
-            className="w-7 h-5 relative cursor-pointer z-40 md:hidden"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            &#9776;
-          </div>
-
-          <div className="hidden md:flex items-center space-x-8">
-            <a
-              href="#home"
-              className="text-gray-300 hove:text-white transition-colors"
-            >
-              {" "}
-              Home
-            </a>
-            <a
-              href="#about"
-              className="text-gray-300 hove:text-white transition-colors"
-            >
-              {" "}
-              About{" "}
-            </a>
-            <a
-              href="#projects"
-              className="text-gray-300 hove:text-white transition-colors"
-            >
-              {" "}
-              Projects{" "}
-            </a>
-            <a
-              href="#contact"
-              className="text-gray-300 hove:text-white transition-colors"
-            >
-              {" "}
-              Contact{" "}
-            </a>
-          </div>
         </div>
+
+        <button
+          type="button"
+          className="md:hidden size-10 grid place-items-center text-2xl"
+          aria-label="Abrir menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(true)}
+        >
+          ☰
+        </button>
       </div>
     </nav>
   );
