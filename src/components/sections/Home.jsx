@@ -15,8 +15,7 @@ export const Home = () => (
       </h1>
 
       <p className="rise text-gray-400 text-lg max-w-xl mt-6" style={{ "--d": "180ms" }}>
-        Sou Lucas, desenvolvedor de Cataguases (MG). Trabalho com React no front-end e estou indo fundo em
-        back-end e IA aplicada, hoje com o PDFMindIA, um assistente que conversa com seus documentos.
+        Sou Lucas, desenvolvedor de Cataguases (MG). Atuo no desenvolvimento front-end com React, JavaScript, TypeScript, HTML e CSS, enquanto amplio meus conhecimentos em back-end, integração de APIs e inteligência artificial aplicada.
       </p>
 
       <div className="rise flex flex-wrap gap-3 mt-10" style={{ "--d": "300ms" }}>
